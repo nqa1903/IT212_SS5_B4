@@ -1,0 +1,73 @@
+Chọn phương án B.
+
+Giải thích
+
+Phương án B là lựa chọn phù hợp nhất vì không chỉ yêu cầu AI viết code mà còn giúp hiểu bản chất của Spring AOP trước khi áp dụng vào dự án.
+
+Đầu tiên, prompt yêu cầu giải thích theo hai cấp độ. Cách này phù hợp với người mới học vì có thể hiểu khái niệm thông qua ví dụ gần gũi trước, sau đó mới tìm hiểu các thuật ngữ như Aspect, Pointcut và Advice. Điều này giúp việc học dễ tiếp cận hơn thay vì phải đọc ngay các khái niệm chuyên môn.
+
+Tiếp theo, prompt còn yêu cầu so sánh giữa AOP và OOP. Việc đặt hai khái niệm cạnh nhau giúp dễ thấy sự khác biệt về mục đích sử dụng. OOP tập trung vào xây dựng đối tượng, còn AOP được dùng để xử lý các chức năng dùng chung như ghi log, kiểm tra quyền hoặc quản lý transaction.
+
+Cuối cùng, prompt yêu cầu một ví dụ thực tế bằng Spring Boot với @Aspect, @Before và @After. Sau khi đã hiểu lý thuyết, việc xem ví dụ ngắn gọn sẽ giúp biết cách áp dụng ngay vào dự án thay vì chỉ học khái niệm.
+
+Nhìn chung, phương án B đáp ứng đầy đủ ba nguyên tắc khi học một kỹ thuật mới:
+
+Level-based Explanation: Giải thích từ dễ đến khó.
+Comparative Analysis: So sánh với OOP để dễ phân biệt.
+Practical Examples: Có ví dụ thực tế để áp dụng.
+Lý do không chọn phương án A
+
+Phương án A chỉ yêu cầu giải thích Spring AOP và viết một ví dụ.
+
+Nhược điểm là:
+
+Chưa giải thích theo từng mức độ.
+Không so sánh với OOP nên khó hiểu bản chất.
+Dễ dẫn đến việc chỉ biết làm theo ví dụ mà chưa hiểu khi nào nên sử dụng AOP.
+Lý do không chọn phương án C
+
+Phương án C chỉ tập trung vào việc viết class Aspect và cấu hình pom.xml.
+
+Mặc dù có thể tạo được chương trình chạy đúng nhưng người học sẽ khó hiểu ý nghĩa của các khái niệm như Aspect, Pointcut hay Advice. Prompt này thiên về hướng cài đặt hơn là học kiến thức.
+
+Mã nguồn Java ví dụ Aspect ghi log
+import lombok.extern.slf4j.Slf4j;
+import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.After;
+import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
+import org.springframework.stereotype.Component;
+
+@Aspect
+@Component
+@Slf4j
+public class LoggingAspect {
+
+    @Before("execution(* com.example.service.*.*(..))")
+    public void beforeMethod(JoinPoint joinPoint) {
+        log.info("Bắt đầu thực hiện: {}", joinPoint.getSignature().getName());
+    }
+
+    @After("execution(* com.example.service.*.*(..))")
+    public void afterMethod(JoinPoint joinPoint) {
+        log.info("Kết thúc: {}", joinPoint.getSignature().getName());
+    }
+}
+Ví dụ Service
+@Service
+public class UserService {
+
+    public void createUser() {
+        System.out.println("Create user...");
+    }
+}
+
+Khi gọi:
+
+userService.createUser();
+
+Kết quả log:
+
+Bắt đầu thực hiện: createUser
+Create user...
+Kết thúc: createUser
